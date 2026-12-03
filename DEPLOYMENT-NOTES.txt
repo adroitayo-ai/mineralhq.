@@ -1,0 +1,7 @@
+MINERALHQ DEPLOYMENT NOTES
+
+1. This project is FastAPI + PyTorch ResNet50 backend with a prebuilt React/Vite frontend.
+2. The frontend already calls POST /identify using multipart field "file"; same-origin deployment is configured.
+3. The supplied ZIP did NOT contain the trained model binary. mineral_resnet18_v2.pth was a 133-byte Git LFS pointer referencing a 94,533,417-byte object. The real model must be supplied before identification can work.
+4. This package targets Hugging Face Spaces using Docker SDK and CPU-only PyTorch.
+5. After deployment, check /health. model_loaded must be true before testing identification.
